@@ -3,7 +3,8 @@ namespace MagratheaContacts\Templates;
 
 class Templates extends \MagratheaContacts\Templates\Base\TemplatesBase {
 
-	const VAR_PATTERN = '/\{\{\s*([A-Za-z0-9_]+)\s*\}\}/';
+	// placeholder names: letters, digits, "_" and "-" (no dots: they'd suggest nested lookup)
+	const VAR_PATTERN = '/\{\{\s*([A-Za-z0-9_-]+)\s*\}\}/';
 
 	public function __construct($id=0){
 		parent::__construct($id);

@@ -22,6 +22,14 @@ $t->msg_subject = "Welcome to {{new_project}}, {{first_name}}!";
 $t->content = '<div>Olá, {{ first_name }}! <img src="{{image_url}}" /></div>';
 $out["extracted"] = $t->ExtractVars();
 
+// 1b. Hyphenated placeholder names (extraction + render, no DB)
+$h = new Templates();
+$h->msg_subject = "Lista {{year}}";
+$h->content = '<td>{{presunto-01}}</td><td>{{ presunto-15 }}</td>';
+$out["extracted_hyphen"] = $h->ExtractVars();
+$h->SetVars(["presunto-15" => ["default" => "ninguém"]]);
+$out["render_hyphen"] = $h->Render(["year" => "2027", "presunto-01" => "Fulano"]);
+
 // 2. Insert (should auto-SyncVars)
 $id = $t->Insert();
 $out["inserted_id"] = $id;

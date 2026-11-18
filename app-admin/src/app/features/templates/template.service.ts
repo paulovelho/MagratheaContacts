@@ -4,7 +4,7 @@ import { TemplatesApi } from './template.api';
 import { iPromise, iTemplate, iTemplateVars } from './template.interface';
 
 // same placeholder syntax as the server (Templates::ExtractVars)
-export const TEMPLATE_VAR_REGEX = /\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g;
+export const TEMPLATE_VAR_REGEX = /\{\{\s*([A-Za-z0-9_-]+)\s*\}\}/g;
 
 /**
  * Client-side {{placeholder}} extraction for instant feedback;
